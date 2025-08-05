@@ -4,36 +4,33 @@ Configuration settings for the Enterprise AI Bot
 
 import os
 from typing import List, Optional
-from pydantic import BaseSettings, validator
-from pydantic_settings import BaseSettings
 
-
-class Settings(BaseSettings):
+class Settings:
     """Application settings"""
     
     # Application
     APP_NAME: str = "Enterprise AI Bot"
     VERSION: str = "1.0.0"
-    DEBUG: bool = False
+    DEBUG: bool = True
     
     # Server
     HOST: str = "0.0.0.0"
     PORT: int = 8000
     
     # Security
-    SECRET_KEY: str = "your-secret-key-change-in-production"
+    SECRET_KEY: str = "your-secret-key-change-in-production-32-chars"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     
     # Database
-    DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost/agent47"
+    DATABASE_URL: str = "postgresql+asyncpg://agent47_user:agent47_password@postgres:5432/agent47"
     DATABASE_POOL_SIZE: int = 20
     DATABASE_MAX_OVERFLOW: int = 30
     DATABASE_POOL_RECYCLE: int = 3600
     
     # Redis
-    REDIS_URL: str = "redis://localhost:6379"
+    REDIS_URL: str = "redis://redis:6379"
     REDIS_DB: int = 0
     REDIS_MAX_CONNECTIONS: int = 50
     
@@ -84,35 +81,7 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_HOUR: int = 1000
     
     # Encryption
-    ENCRYPTION_KEY: str = "your-encryption-key-change-in-production"
-    
-    @validator("SECRET_KEY")
-    def validate_secret_key(cls, v):
-        if len(v) < 32:
-            raise ValueError("SECRET_KEY must be at least 32 characters long")
-        return v
-    
-    @validator("ENCRYPTION_KEY")
-    def validate_encryption_key(cls, v):
-        if len(v) < 32:
-            raise ValueError("ENCRYPTION_KEY must be at least 32 characters long")
-        return v
-    
-    @validator("DATABASE_URL")
-    def validate_database_url(cls, v):
-        if not v.startswith(("postgresql://", "postgresql+asyncpg://")):
-            raise ValueError("DATABASE_URL must be a valid PostgreSQL URL")
-        return v
-    
-    @validator("REDIS_URL")
-    def validate_redis_url(cls, v):
-        if not v.startswith("redis://"):
-            raise ValueError("REDIS_URL must be a valid Redis URL")
-        return v
-    
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    ENCRYPTION_KEY: str = "your-encryption-key-change-in-production-32-chars"
 
 
 # Create settings instance

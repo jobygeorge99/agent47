@@ -14,17 +14,6 @@ passlib[bcrypt]==1.7.4
 python-multipart==0.0.6
 cryptography==41.0.7
 
-# AI and ML
-torch==2.1.1
-transformers==4.35.2
-sentence-transformers==2.2.2
-chromadb==0.4.18
-
-# File Processing
-PyPDF2==3.0.1
-python-docx==1.1.0
-openpyxl==3.1.2
-
 # HTTP Client
 httpx==0.25.2
 aiohttp==3.9.1
@@ -42,23 +31,27 @@ pydantic-settings==2.1.0
 structlog==23.2.0
 prometheus-client==0.19.0
 
-# Testing
-pytest==7.4.3
-pytest-asyncio==0.21.1
-httpx==0.25.2
-
-# Development
-black==23.11.0
-isort==5.12.0
-flake8==6.1.0
-mypy==1.7.1
-
-# External API Integrations
-microsoft-graph-core==3.0.0
-jira==3.5.1
-pysnow==0.7.20
-
 # Utilities
 python-dateutil==2.8.2
 pytz==2023.3
-uuid==1.30 
+
+# AI and ML (commented out for faster initial build)
+# torch==2.1.1
+# transformers==4.35.2
+# sentence-transformers==2.2.2
+# chromadb==0.4.18
+
+# File Processing (commented out for faster initial build)
+# PyPDF2==3.0.1
+# python-docx==1.1.0
+# openpyxl==3.1.2
+
+# Testing (commented out for faster initial build)
+# pytest==7.4.3
+# pytest-asyncio==0.21.1
+
+# Development (commented out for faster initial build)
+# black==23.11.0
+# isort==5.12.0
+# flake8==6.1.0
+# mypy==1.7.1 

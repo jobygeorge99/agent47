@@ -4,6 +4,7 @@ Main FastAPI application for Enterprise AI Bot
 
 import os
 import sys
+import time
 from contextlib import asynccontextmanager
 from typing import Dict, Any
 
