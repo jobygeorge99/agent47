@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: agent47_postgres
+    environment:
+      POSTGRES_DB: agent47
+      POSTGRES_USER: agent47_user
+      POSTGRES_PASSWORD: agent47_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - agent47_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: agent47_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - agent47_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: agent47_backend
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://agent47_user:agent47_password@postgres:5432/agent47
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET_KEY=your-super-secret-jwt-key-change-in-production
+      - ENCRYPTION_KEY=your-super-secret-encryption-key-change-in-production
+      - AI_MODEL_NAME=microsoft/Phi-3-mini-4k-instruct
+      - AI_DEVICE=cpu
+      - VECTOR_DB_PATH=/app/vector_db
+      - FILE_STORAGE_PATH=/app/storage
+      - DEBUG=true
+    volumes:
+      - ai_model_data:/app/ai_models
+      - vector_db_data:/app/vector_db
+      - storage_data:/app/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - agent47_network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: agent47_frontend
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - agent47_network
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: agent47_nginx
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - agent47_network
+
+volumes:
+  postgres_data:
+  redis_data:
+  ai_model_data:
+  vector_db_data:
+  storage_data:
+
+networks:
+  agent47_network:
+    driver: bridge 
